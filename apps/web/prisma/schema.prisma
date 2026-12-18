@@ -1,0 +1,176 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Photo {
+  id                     String                  @id @default(cuid())
+  originalName           String
+  mimeType               String
+  sizeBytes              Int
+  width                  Int
+  height                 Int
+  storageKey             String
+  storageProvider        String                  @default("local")
+  createdAt              DateTime                @default(now())
+  updatedAt              DateTime                @updatedAt
+  faceAnalysis           FaceAnalysis?
+  colourAnalyses         ColourAnalysis[]
+  personalColourProfiles PersonalColourProfile[]
+
+  @@index([createdAt])
+}
+
+model FaceAnalysis {
+  id                  String            @id @default(cuid())
+  photoId             String            @unique
+  photo               Photo             @relation(fields: [photoId], references: [id], onDelete: Cascade)
+  detectionConfidence Float
+  landmarks           Json
+  regions             Json
+  warnings            Json
+  imageWidth          Int
+  imageHeight         Int
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+  colourAnalyses      ColourAnalysis[]
+}
+
+model ColourAnalysis {
+  id                     String                  @id @default(cuid())
+  photoId                String
+  photo                  Photo                   @relation(fields: [photoId], references: [id], onDelete: Cascade)
+  faceAnalysisId         String?
+  faceAnalysis           FaceAnalysis?           @relation(fields: [faceAnalysisId], references: [id], onDelete: SetNull)
+  version                String
+  assumptions            Json
+  rawMeasurements        Json
+  derivedMeasurements    Json
+  warnings               Json
+  createdAt              DateTime                @default(now())
+  updatedAt              DateTime                @updatedAt
+  personalColourProfiles PersonalColourProfile[]
+
+  @@unique([photoId, version])
+  @@index([photoId])
+}
+
+model PersonalColourProfile {
+  id                String          @id @default(cuid())
+  photoId           String
+  photo             Photo           @relation(fields: [photoId], references: [id], onDelete: Cascade)
+  colourAnalysisId  String?
+  colourAnalysis    ColourAnalysis? @relation(fields: [colourAnalysisId], references: [id], onDelete: SetNull)
+  version           String
+  representatives   Json
+  relationships     Json
+  featureVector     Json
+  featureRegistry   Json
+  warnings          Json
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  @@unique([photoId, version])
+  @@index([photoId])
+}
+
+enum ProductCategory {
+  lipstick
+  blush
+  foundation
+  eyeshadow
+}
+
+enum ProductFinish {
+  matte
+  satin
+  demigloss
+  gloss
+  cream
+  powder
+  liquid
+  balm
+  other
+}
+
+enum MeasurementMethod {
+  physical_sample
+  website_image_estimate
+  other
+}
+
+enum WearFrequency {
+  never
+  rarely
+  sometimes
+  often
+  daily
+}
+
+model Brand {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  products  Product[]
+}
+
+model Product {
+  id        String          @id @default(cuid())
+  brandId   String
+  brand     Brand           @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  name      String
+  category  ProductCategory
+  finish    ProductFinish
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  shades    Shade[]
+
+  @@unique([brandId, name])
+  @@index([category])
+}
+
+model Shade {
+  id        String       @id @default(cuid())
+  productId String
+  product   Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  name      String
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  colour    ShadeColour?
+  rating    ShadeRating?
+
+  @@unique([productId, name])
+  @@index([productId])
+}
+
+model ShadeColour {
+  id                String            @id @default(cuid())
+  shadeId           String            @unique
+  shade             Shade             @relation(fields: [shadeId], references: [id], onDelete: Cascade)
+  L                 Float
+  a                 Float
+  b                 Float
+  C                 Float
+  h                 Float
+  measurementMethod MeasurementMethod
+  notes             String?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+}
+
+model ShadeRating {
+  id             String        @id @default(cuid())
+  shadeId        String        @unique
+  shade          Shade         @relation(fields: [shadeId], references: [id], onDelete: Cascade)
+  lookRating     Int
+  wouldBuyAgain  Boolean
+  wearFrequency  WearFrequency
+  notes          String?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}

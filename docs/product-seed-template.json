@@ -1,0 +1,21 @@
+{
+  "_comment": "Fill L/a/b from products you own. measurementMethod: physical_sample | website_image_estimate | other. Do not scrape.",
+  "slots": [
+    { "category": "lipstick", "brandName": "", "productName": "", "shadeName": "", "finish": "matte", "L": null, "a": null, "b": null, "measurementMethod": "physical_sample" },
+    { "category": "lipstick", "brandName": "", "productName": "", "shadeName": "", "finish": "satin", "L": null, "a": null, "b": null, "measurementMethod": "physical_sample" },
+    { "category": "lipstick", "brandName": "", "productName": "", "shadeName": "", "finish": "gloss", "L": null, "a": null, "b": null, "measurementMethod": "physical_sample" },
+    { "category": "lipstick", "brandName": "", "productName": "", "shadeName": "", "finish": "matte", "L": null, "a": null, "b": null, "measurementMethod": "physical_sample" },
+    { "category": "lipstick", "brandName": "", "productName": "", "shadeName": "", "finish": "cream", "L": null, "a": null, "b": null, "measurementMethod": "physical_sample" },
+    { "category": "blush", "brandName": "", "productName": "", "shadeName": "", "finish": "cream", "L": null, "a": null, "b": null, "measurementMethod": "physical_sample" },
+    { "category": "blush", "brandName": "", "productName": "", "shadeName": "", "finish": "powder", "L": null, "a": null, "b": null, "measurementMethod": "physical_sample" },
+    { "category": "blush", "brandName": "", "productName": "", "shadeName": "", "finish": "liquid", "L": null, "a": null, "b": null, "measurementMethod": "physical_sample" },
+    { "category": "blush", "brandName": "", "productName": "", "shadeName": "", "finish": "cream", "L": null, "a": null, "b": null, "measurementMethod": "physical_sample" },
+    { "category": "blush", "brandName": "", "productName": "", "shadeName": "", "finish": "powder", "L": null, "a": null, "b": null, "measurementMethod": "physical_sample" },
+    { "category": "foundation", "brandName": "", "productName": "", "shadeName": "", "finish": "liquid", "L": null, "a": null, "b": null, "measurementMethod": "physical_sample" },
+    { "category": "foundation", "brandName": "", "productName": "", "shadeName": "", "finish": "cream", "L": null, "a": null, "b": null, "measurementMethod": "physical_sample" },
+    { "category": "foundation", "brandName": "", "productName": "", "shadeName": "", "finish": "powder", "L": null, "a": null, "b": null, "measurementMethod": "physical_sample" },
+    { "category": "eyeshadow", "brandName": "", "productName": "", "shadeName": "", "finish": "matte", "L": null, "a": null, "b": null, "measurementMethod": "physical_sample" },
+    { "category": "eyeshadow", "brandName": "", "productName": "", "shadeName": "", "finish": "satin", "L": null, "a": null, "b": null, "measurementMethod": "physical_sample" },
+    { "category": "eyeshadow", "brandName": "", "productName": "", "shadeName": "", "finish": "powder", "L": null, "a": null, "b": null, "measurementMethod": "physical_sample" }
+  ]
+}

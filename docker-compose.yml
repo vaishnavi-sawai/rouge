@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: rouge-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-rouge}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-rouge}
+      POSTGRES_DB: ${POSTGRES_DB:-rouge}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - rouge_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-rouge} -d ${POSTGRES_DB:-rouge}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  vision:
+    build:
+      context: ./services/vision
+      dockerfile: Dockerfile
+    container_name: rouge-vision
+    restart: unless-stopped
+    ports:
+      - "${VISION_PORT:-8000}:8000"
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-rouge}:${POSTGRES_PASSWORD:-rouge}@postgres:5432/${POSTGRES_DB:-rouge}
+      STORAGE_LOCAL_ROOT: /data/uploads
+      FACE_LANDMARKER_MODEL_PATH: /app/app/models/face_landmarker.task
+    volumes:
+      - ${STORAGE_LOCAL_ROOT:-./apps/web/.data/uploads}:/data/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  rouge_pg_data:

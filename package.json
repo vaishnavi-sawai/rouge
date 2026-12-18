@@ -1,0 +1,19 @@
+{
+  "name": "rouge",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev -w @rouge/web",
+    "build:web": "npm run build -w @rouge/web",
+    "test:web": "npm run test -w @rouge/web",
+    "typecheck": "npm run typecheck -w @rouge/web && npm run typecheck -w @rouge/shared-types",
+    "db:generate": "npm run db:generate -w @rouge/web",
+    "db:push": "npm run db:push -w @rouge/web"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
